@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>assist #analysis</title>
+
+  <style>
+    /* 전체 배경 */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      background: #ffffff;
+    }
+
+    /* 중앙 정렬 */
+    .analysis-container {
+      text-align: center;
+    }
+
+    /* 농구공 애니메이션 */
+    .ball {
+      font-size: 60px;
+      animation: bounce 1s infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* 제목 */
+    .title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    /* 서브 텍스트 */
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    /* 로딩 바 */
+    .loading-bar {
+      width: 240px;
+      height: 6px;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .loading-fill {
+      width: 0%;
+      height: 100%;
+      background: #F57C00;
+      animation: loading 2.5s linear forwards;
+    }
+
+    @keyframes loading {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="analysis-container">
+
+    <div class="ball">🏀</div>
+
+    <h1 class="title">분석 중</h1>
+
+    <p class="subtitle">당신의 응원 성향을 분석하고 있어요</p>
+
+    <div class="loading-bar">
+      <div class="loading-fill"></div>
+    </div>
+
+  </div>
+
+  <script>
+    // 2.5초 후 결과 페이지로 이동
+    setTimeout(() => {
+      location.href = "result.html";
+    }, 2500);
+  </script>
+
+</body>
+</html>

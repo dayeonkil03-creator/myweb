@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-100">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>assist #guide</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Custom Google font-->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+        <!-- Bootstrap icons-->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <!-- Bootstrap 5 CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="css/styles.css" rel="stylesheet" />
+        <style>
+            /* 글씨가 세로로 한 글자씩 찢어지는 현상을 원천 차단합니다 */
+            .fixed-title {
+                word-break: keep-all;
+                white-space: normal;
+                line-height: 1.4;
+            }
+        </style>
+    </head>
+    <!-- h-100과 d-flex flex-column으로 푸터가 무조건 바닥에 고정되도록 제어 -->
+    <body class="d-flex flex-column h-100 bg-light">
+        <main class="flex-shrink-0">
+            <!-- Navigation-->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+                <div class="container px-5">
+                    <a class="navbar-brand" href="index.html"><span class="fw-bolder" style="color:#F57C00;">Assist</span></a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+                            <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="guide.html" style="color:#F57C00;">GUIDE</a></li>
+                            <li class="nav-item"><a class="nav-link" href="mate.html">MATE</a></li>
+                            <li class="nav-item"><a class="nav-link" href="board.html">BOARD</a></li>
+                            <li class="nav-item"><a class="nav-link" href="info.html">INFO</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- Page Content-->
+            <div class="container px-5 my-5">
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bolder mb-2">입문 가이드</h1>
+                    <p class="text-muted">당신도 농구 박사가 될 수 있다! 경기 규칙부터 직관 꿀팁까지 핵심만 모았습니다</p>
+                </div>
+
+                <!-- 중앙 정렬 래퍼 -->
+                <div class="row justify-content-center">
+                    <div class="col-lg-11 col-xl-10">
+                        
+                        <!-- Section 1: 핵심 경기 규칙 -->
+                        <section class="mb-5">
+                            <!-- 부트스트랩 그리드를 사용하여 원본 가로 배치 복구 (PC에서는 좌우 나란히 / 모바일에서는 위아래로 자연스럽게) -->
+                            <div class="row g-4 align-items-start">
+                                <!-- 왼쪽 제목 공간 (비율 3 확보 및 정렬 교정) -->
+                                <div class="col-md-3 d-flex align-items-center pt-2">
+                                    <div class="feature text-white rounded-3 me-3 p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="background: #F57C00; width: 40px; height: 40px;">
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    </div>
+                                    <h3 class="fw-bolder mb-0 fs-4 fixed-title text-dark">핵심 경기 규칙</h3>
+                                </div>
+                                
+                                <!-- 오른쪽 카드 공간 (비율 9 확보 및 카드 수직 배치) -->
+                                <div class="col-md-9">
+                                    <!-- 규칙 카드 1 -->
+                                    <div class="card shadow border-0 rounded-4 mb-4">
+                                        <div class="card-body p-4">
+                                            <div class="row align-items-center g-3">
+                                                <div class="col-sm-4 text-center">
+                                                    <div class="p-3 bg-light rounded-4">
+                                                        <div class="fw-bold mb-1" style="color:#F57C00;">경기 시간</div>
+                                                        <div class="small text-dark fw-bolder">총 40분 (쿼터제)</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-8 text-start">
+                                                    <p class="mb-0 text-muted small">
+                                                        농구는 총 4개의 쿼터(각 10분)로 구성됩니다. 2쿼터가 끝나면 긴 쉬는 시간(하프타임)이 주어집니다. 4쿼터가 끝났을 때 동점이면 5분간의 연장전이 진행됩니다.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- 규칙 카드 2 -->
+                                    <div class="card shadow border-0 rounded-4 mb-4">
+                                        <div class="card-body p-4">
+                                            <div class="row align-items-center g-3">
+                                                <div class="col-sm-4 text-center">
+                                                    <div class="p-3 bg-light rounded-4">
+                                                        <div class="fw-bold mb-1" style="color:#F57C00;">점수 계산법</div>
+                                                        <div class="small text-dark fw-bolder">1점 / 2점 / 3점</div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-8 text-start">
+                                                    <p class="mb-0 text-muted small">
+                                                        자유투 성공 시 <strong>1점</strong>, 일반적인 슛은 <strong>2점</strong>, 둥근 3점 라인 밖에서 던져 성공하면 <strong>3점</strong>으로 인정됩니다. 경기 종료 직전 버저와 함께 들어가는 슛은 '버저비터'라고 불러요!
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 2: 5인 포지션 안내 -->
+                        <section class="mb-5">
+                            <div class="row g-4 align-items-start">
+                                <!-- 왼쪽 제목 공간 -->
+                                <div class="col-md-3 d-flex align-items-center pt-2">
+                                    <div class="feature text-white rounded-3 me-3 p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="background: #F57C00; width: 40px; height: 40px;">
+                                        <i class="bi bi-people"></i>
+                                    </div>
+                                    <h3 class="fw-bolder mb-0 fs-4 fixed-title text-dark">5인 포지션 안내</h3>
+                                </div>
+                                
+                                <!-- 오른쪽 테이블 카드 공간 -->
+                                <div class="col-md-9">
+                                    <div class="card shadow border-0 rounded-4 p-4 mb-4">
+                                        <div class="table-responsive">
+                                            <table class="table align-middle mb-0">
+                                                <thead>
+                                                    <tr class="text-center">
+                                                        <th style="width: 25%">포지션</th>
+                                                        <th>주요 역할 설명</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-center fw-bold" style="color: #F57C00;">가드 (Guard)</td>
+                                                        <td class="small text-muted text-start">팀의 리더로서 패스를 통해 경기를 조율하는 <strong>포인트 가드(PG)</strong>와 장거리 슛으로 득점을 노리는 <strong>슈팅 가드(SG)</strong>가 있습니다.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center fw-bold" style="color: #F57C00;">포워드 (Forward)</td>
+                                                        <td class="small text-muted text-start">내외곽을 넘나들며 돌파와 득점을 책임지는 <strong>스몰 포워드(SF)</strong>와 골밑 리바운드와 몸싸움에 능한 <strong>파워 포워드(PF)</strong>가 있습니다.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="text-center fw-bold" style="color: #F57C00;">센터 (Center)</td>
+                                                        <td class="small text-muted text-start">팀에서 가장 키가 크고 힘이 센 선수가 주로 맡으며, 골밑 수비와 리바운드, 블록슛을 담당하는 팀의 든든한 버팀목입니다.</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Section 3: 짜릿한 직관 100% 즐기기 -->
+                        <section class="mb-5">
+                            <div class="row g-4 align-items-start">
+                                <!-- 왼쪽 제목 공간 -->
+                                <div class="col-md-3 d-flex align-items-center pt-2">
+                                    <div class="feature text-white rounded-3 me-3 p-2 d-flex align-items-center justify-content-center flex-shrink-0" style="background: #F57C00; width: 40px; height: 40px;">
+                                        <i class="bi bi-megaphone"></i>
+                                    </div>
+                                    <h3 class="fw-bolder mb-0 fs-4 fixed-title text-dark">짜릿한 직관 100% 즐기기</h3>
+                                </div>
+                                
+                                <!-- 오른쪽 꿀팁 카드 공간 -->
+                                <div class="col-md-9">
+                                    <div class="card shadow border-0 rounded-4 p-4">
+                                        <div class="row row-cols-1 row-cols-sm-2 g-3">
+                                            <div class="col">
+                                                <div class="p-3 bg-light rounded-4 h-100 text-start">
+                                                    <h6 class="fw-bold mb-2">디펜스! 디펜스!</h6>
+                                                    <p class="small text-muted mb-0">상대 팀이 공격할 때 장내 아나운서의 비트에 맞춰 "디펜스!"를 외쳐주세요. 우리 팀 선수들에게 엄청난 힘이 됩니다.</p>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="p-3 bg-light rounded-4 h-100 text-start">
+                                                    <h6 class="fw-bold mb-2">작전 타임 이벤트</h6>
+                                                    <p class="small text-muted mb-0">쿼터 사이나 작전 타임 때는 치어리더의 공연과 상품을 나눠주는 이벤트가 열리니 열정적으로 응원해 보세요!</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer: 본문 길이에 영향받지 않고 완벽하게 화면 하단 고정 -->
+        <footer class="bg-dark py-4 mt-auto text-white text-center">
+            <div class="container px-5">
+                <small>assist © 2026</small>
+            </div>
+        </footer>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

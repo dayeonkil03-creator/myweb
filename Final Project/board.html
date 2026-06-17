@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>Assist - 자유 게시판</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+    <body class="bg-light pb-5">
+        <main class="pb-5">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+                <div class="container px-5">
+                    <a class="navbar-brand" href="index.html"><span class="fw-bolder" style="color:#F57C00;">Assist</span></a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+                            <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                            <li class="nav-item"><a class="nav-link" href="guide.html">GUIDE</a></li>
+                            <li class="nav-item"><a class="nav-link" href="mate.html">MATE</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="board.html" style="color:#F57C00;">BOARD</a></li>
+                            <li class="nav-item"><a class="nav-link" href="info.html">INFO</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="container px-5 pt-5 py-5 mt-5">
+                <div class="text-center mb-5 pt-5">
+                    <h1 class="display-5 fw-bolder mb-2">자유 게시판</h1>
+                    <p class="text-muted">다양한 이야기를 나누어보세요</p>
+                </div>
+
+                <div class="row justify-content-center mb-4">
+                    <div class="col-lg-11 col-xl-10 d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                        <div class="d-flex align-items-center position-relative" style="max-width: 300px; width: 100%;">
+                            <input type="text" id="boardSearch" class="form-control form-control-sm ps-4 rounded-3" placeholder="제목으로 검색...">
+                            <i class="bi bi-search position-absolute start-0 ms-2 text-muted small"></i>
+                        </div>
+                        
+                        <button class="btn btn-primary px-4 py-2 small fw-bold" style="background-color: #F57C00; border: none;" data-bs-toggle="modal" data-bs-target="#boardWriteModal">
+                            <i class="bi bi-pencil me-2"></i>글쓰기
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-11 col-xl-10">
+                        <div class="card shadow border-0 rounded-4 p-4 bg-white">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light text-secondary small">
+                                        <tr class="text-center">
+                                            <th style="width: 10%">번호</th>
+                                            <th style="width: 50%" class="text-start">제목</th>
+                                            <th style="width: 15%">작성자</th>
+                                            <th style="width: 15%">작성일</th>
+                                            <th style="width: 10%">조회수</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="boardBody" class="text-center small">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="modal fade" id="boardWriteModal" tabindex="-1" aria-labelledby="boardWriteModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content rounded-4 border-0 shadow">
+                    <div class="modal-header border-0 px-4 pt-4">
+                        <h5 class="modal-title fw-bolder fs-4" id="boardWriteModalLabel">📝 자유게시판 글쓰기</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body px-4">
+                        <form id="boardForm">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">글 제목</label>
+                                <input type="text" id="boardTitle" class="form-control rounded-3" placeholder="제목을 입력해 주세요." required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">내용</label>
+                                <textarea id="boardContent" class="form-control rounded-3" rows="6" placeholder="농구팬들과 나누고 싶은 이야기를 자유롭게 작성해 보세요!" required></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer border-0 px-4 pb-4">
+                        <button type="button" class="btn btn-outline-dark px-4 rounded-3 small fw-bold" data-bs-dismiss="modal">취소</button>
+                        <button type="button" class="btn btn-primary px-4 rounded-3 small fw-bold" style="background-color:#F57C00; border:none;" onclick="submitBoardPost()">등록하기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="bg-dark py-4 text-white text-center" style="position: fixed !important; bottom: 0 !important; left: 0 !important; width: 100% !important; z-index: 1030 !important;">
+            <div class="container px-5">
+                <small>assist © 2026</small>
+            </div>
+        </footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+            // 1. 게시판 기본 더미 데이터 세팅
+            let boardData = [
+                { id: 4, title: "오늘 대구 경기 직관 다녀오신 분 계신가요?? 분위기 대박이던데", author: "쿼터마스터", date: "2026-06-17", views: 89 },
+                { id: 3, title: "농구 입문자 가이드 페이지 정독하고 왔습니다. 포지션 이해 싹 되네요", author: "새내기대학생", date: "2026-06-16", views: 142 },
+                { id: 2, title: "KBL 유니폼 마킹 추천 받아요!! 서울 SK 선수 중에 누가 대세인가요?", author: "sk팬임돠", date: "2026-06-15", views: 65 },
+                { id: 1, title: "농구 직관 갈 때 꿀팁 및 챙겨야 할 준비물 정리해 드립니다.", author: "어시스트운영자", date: "2026-06-14", views: 312 }
+            ];
+
+            // 2. 게시판 리스트를 화면 테이블에 그리는 함수
+            function renderBoardList(searchKeyword = "") {
+                const tbody = document.getElementById("boardBody");
+                tbody.innerHTML = ""; // 기존 리스트 초기화
+
+                // 검색어 필터 가동
+                const filteredData = boardData.filter(item => 
+                    item.title.toLowerCase().includes(searchKeyword.toLowerCase())
+                );
+
+                if (filteredData.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-5">검색 결과 또는 등록된 게시글이 없습니다.</td></tr>`;
+                    return;
+                }
+
+                // 테이블 행 생성 조립
+                // 테이블 행 생성 조립 (번호와 조회수 색상을 주황색으로 수정)
+                filteredData.forEach(item => {
+                    const rowHtml = `
+                        <tr style="cursor: pointer;" onclick="alert('제목: ${item.title}\\n\\n상세보기 기능은 커뮤니티 데이터베이스 연동이 필요합니다.')">
+                            <!-- 💡 번호 색상을 주황색으로 변경 -->
+                            <td class="font-monospace fw-bold" style="color: #F57C00;">${item.id}</td>
+                            <td class="text-start fw-semibold text-dark text-truncate" style="max-width: 400px;">${item.title}</td>
+                            <td class="text-muted">${item.author}</td>
+                            <td class="text-muted">${item.date}</td>
+                            <!-- 💡 조회수 색상을 주황색으로 변경 -->
+                            <td class="font-monospace fw-bold" style="color: #F57C00;">${item.views}</td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += rowHtml;
+                });
+            }
+
+            // 3. 모달 팝업창에서 글 등록을 처리하는 함수
+            function submitBoardPost() {
+                const title = document.getElementById("boardTitle").value;
+                const content = document.getElementById("boardContent").value;
+
+                if (!title.trim() || !content.trim()) {
+                    alert("제목과 내용을 빠짐없이 입력해 주세요!");
+                    return;
+                }
+
+                // 현재 날짜 구하기 (YYYY-MM-DD)
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                const currentDate = `${year}-${month}-${day}`;
+
+                // 새 글 객체 데이터 생성
+                const newPost = {
+                    id: boardData.length > 0 ? Math.max(...boardData.map(o => o.id)) + 1 : 1, // 순차 번호 자동 증가
+                    title: title,
+                    author: "익명농구팬", // 기본 가상 계정 설정
+                    date: currentDate,
+                    views: 1
+                };
+
+                // 배열 첫 자리에 새 글 밀어 넣고 재출력
+                boardData.unshift(newPost);
+                renderBoardList(document.getElementById("boardSearch").value);
+
+                // 입력 데이터 폼 초기화 및 모달 닫기
+                document.getElementById("boardForm").reset();
+                const modalElement = document.getElementById('boardWriteModal');
+                const modalInstance = bootstrap.Modal.getInstance(modalElement);
+                if (modalInstance) modalInstance.hide();
+
+                alert("자유게시판에 글이 성공적으로 등록되었습니다! 📝");
+            }
+
+            // 4. 페이지 진입 초기 구동 리스너 바인딩
+            document.addEventListener("DOMContentLoaded", () => {
+                renderBoardList();
+
+                // 실시간 제목 검색 이벤트 연결
+                document.getElementById("boardSearch").addEventListener("input", (e) => {
+                    renderBoardList(e.target.value);
+                });
+            });
+        </script>
+    </body>
+</html>

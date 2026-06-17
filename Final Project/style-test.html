@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>assist #style-test</title>
+
+        <link href="css/styles.css" rel="stylesheet" />
+    </head>
+
+    <body class="d-flex flex-column min-vh-100">
+
+        <main class="flex-grow-1">
+            <!-- Navigation-->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
+                <div class="container px-5">
+                    <a class="navbar-brand" href="index.html"><span class="fw-bolder" style="color:#F57C00;">Assist</span></a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
+                            <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+                            <li class="nav-item"><a class="nav-link" href="guide.html">GUIDE</a></li>
+                            <li class="nav-item"><a class="nav-link" href="mate.html">MATE</a></li>
+                            <li class="nav-item"><a class="nav-link" href="board.html">BOARD</a></li>
+                            <li class="nav-item"><a class="nav-link" href="info.html">INFO</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            <!-- TITLE -->
+            <section class="py-5">
+                <div class="container px-5 text-center">
+                    
+                        <h1 class="fw-bolder mb-3"><span style="color:#F57C00;">응원 성향 </span><span style="color:#111111;">테스트</span></h1>
+
+                        <p class="text-muted">당신의 응원 성향과 맞는 팀을 찾아보세요</p>
+                    </div>
+            </section>
+
+            <!-- QUESTION AREA -->
+            <section class="py-4">
+                <div class="container px-5">
+
+                    <!-- 질문1 -->
+                     <div class="mb-5">
+                        <h4 class="mb-3">1. 당신에게 가장 편안한 곳은?</h4>
+
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="AGG">사람들이 많고 활기찬 공간</button>
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="DEF">조용하고 혼자 집중할 수 있는 공간</button>    
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="CHA">상황이 계속 변하고 긴장감 있는 환경</button>
+                     </div>
+
+                    <!-- 질문 2 -->
+                     <div class="mb-5">
+                        <h4 class="mb-3">2. 당신이 흥미가 생기는 경우는?</h4>
+
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="AGG">바로 결과가 보이는 일을 할 때</button>
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="STR">계획을 세우고 하나씩 완성해갈 때</button>
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="CHA">예상하지 못한 상황을 해결할 때</button>
+                    </div>
+
+                    <!-- 질문 3 -->
+                     <div class="mb-5">
+                        <h4 class="mb-3">3. 당신에게 선택의 기준은?</h4>
+
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="BAL">눈에 띄고 사람들에게 인기 있는 선택</button>
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="DEF">안정적이고 검증된 선택</button>
+                        <button class="option-btn btn btn-outline-dark m-2" data-value="STR">특별하고 남들과 다른 선택</button>
+                    </div>
+
+
+                    <!-- START RESULT BUTTON -->
+                    <div class="container px-5 d-flex justify-content-end mt-1 mb-4">
+                        <button class="btn btn-primary btn-lg px-5" onclick="goAnalysis()">
+                            결과 보기
+                        </button>
+                    </div>
+
+                </div>
+        </section>
+
+    </main>
+
+<footer class="mt-auto py-4 bg-dark text-white text-center">
+        <div class="container">
+            <small>assist © 2026</small>
+        </div>
+    </footer>
+
+<script>
+let answers = {
+  q1: null,
+  q2: null,
+  q3: null
+};
+
+const groups = document.querySelectorAll('.mb-5');
+
+groups.forEach((group, index) => {
+  const buttons = group.querySelectorAll('.option-btn');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+
+      // 선택 고정 UI
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // 값 저장
+      answers['q' + (index + 1)] = btn.innerText;
+
+      localStorage.setItem('assistAnswers', JSON.stringify(answers));
+
+    });
+  });
+});
+function goAnalysis() {
+    const data = JSON.parse(localStorage.getItem("assistAnswers"));
+
+    if (!data || !data.q1 || !data.q2 || !data.q3) {
+      alert("모든 질문에 대한 선택지를 골라주세요");
+      return;
+    }
+
+    window.location.href = "analysis.html";
+  }
+</script>
+</body>
+</html>
